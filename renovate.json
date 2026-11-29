@@ -1,0 +1,42 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Asia/Tokyo",
+  "schedule": ["* 6 * * 1"],
+  "labels": ["dependencies"],
+  "dependencyDashboard": { "enabled": true },
+  "prConcurrentLimit": 5,
+  "prHourlyLimit": 2,
+  "lockFileMaintenance": {
+    "enabled": true,
+    "schedule": ["* 6 1 * *"]
+  },
+  "packageRules": [
+    {
+      "description": "Group non-major Cargo updates from the root and db_setup manifests.",
+      "matchManagers": ["cargo"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "cargo non-major"
+    },
+    {
+      "description": "npm updates affect the generated CSS, so keep them together and remind reviewers.",
+      "matchManagers": ["npm"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "npm dependencies",
+      "prBodyNotes": [
+        "CI verifies that `static/app.css` is committed (`git diff --exit-code -- static/app.css`). Run `npm ci && npm run css` and commit the resulting `static/app.css` diff before merging. Major Tailwind upgrades may also require changes to `static/input.css` and `templates/**`."
+      ]
+    },
+    {
+      "description": "Group GitHub Actions updates instead of one PR per action.",
+      "matchManagers": ["github-actions"],
+      "matchUpdateTypes": ["minor", "patch", "pin", "digest"],
+      "groupName": "github-actions"
+    },
+    {
+      "description": "Major upgrades stay as separate PRs for manual review.",
+      "matchUpdateTypes": ["major"],
+      "labels": ["dependencies", "major-update"]
+    }
+  ]
+}

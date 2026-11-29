@@ -113,6 +113,30 @@ cargo sqlx prepare
 | `help` | コマンド一覧を表示 |
 | `quit` | サーバーを終了 |
 
+## 依存関係の更新
+
+[Renovate](https://github.com/apps/renovate)（GitHub App）で Cargo・npm・GitHub Actions の更新を管理しています。設定は [`renovate.json`](./renovate.json)。
+
+- **スケジュール** — 毎週月曜 6 時台（JST）に更新 PR、毎月 1 日の 6 時台に `Cargo.lock` / `package-lock.json` の間接依存をリフレッシュ
+- **PR の粒度** — minor / patch はエコシステムごとにまとめ、major は個別 PR（`major-update` ラベル）で手動レビュー
+- **Dependency Dashboard** — 保留中の更新はリポジトリの Issue で一覧確認
+
+### Tailwind CSS を更新するとき
+
+CI は `npm run css` の生成結果がコミット済みかを検証します。GitHub App 版の Renovate はアップグレード後に任意コマンドを実行できないため、npm の更新 PR では次を手動で対応してください。
+
+```bash
+npm ci && npm run css
+git add static/app.css
+```
+
+クラス名やユーティリティの変更を伴うメジャーアップデートでは `static/input.css` と `templates/**` の修正も必要になることがあります（[例: PR #38](https://github.com/k0rucha/korucha-fund/pull/38)）。
+
+### 導入・移行
+
+- App のインストール: https://github.com/apps/renovate （対象リポジトリを選ぶだけ。初回は設定内容を説明するオンボーディング PR が立ちます）
+- PR の重複を避けるため、旧 Dependabot 設定（`.github/dependabot.yml`）は削除済みです
+
 ## アーキテクチャ
 
 ```
