@@ -2,15 +2,11 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["config:recommended"],
   "timezone": "Asia/Tokyo",
-  "schedule": ["* 6 * * 1"],
   "labels": ["dependencies"],
   "dependencyDashboard": { "enabled": true },
-  "prConcurrentLimit": 5,
-  "prHourlyLimit": 2,
-  "lockFileMaintenance": {
-    "enabled": true,
-    "schedule": ["* 6 1 * *"]
-  },
+  "prConcurrentLimit": 0,
+  "prHourlyLimit": 0,
+  "lockFileMaintenance": { "enabled": true },
   "packageRules": [
     {
       "description": "Group non-major Cargo updates from the root and db_setup manifests.",

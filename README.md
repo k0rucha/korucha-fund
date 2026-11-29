@@ -117,7 +117,7 @@ cargo sqlx prepare
 
 [Renovate](https://github.com/apps/renovate)（GitHub App）で Cargo・npm・GitHub Actions の更新を管理しています。設定は [`renovate.json`](./renovate.json)。
 
-- **スケジュール** — 毎週月曜 6 時台（JST）に更新 PR、毎月 1 日の 6 時台に `Cargo.lock` / `package-lock.json` の間接依存をリフレッシュ
+- **スケジュール** — 更新は随時 PR 化（タイムゾーンは JST）。`Cargo.lock` / `package-lock.json` の間接依存も `lockFileMaintenance` で随時リフレッシュ
 - **PR の粒度** — minor / patch はエコシステムごとにまとめ、major は個別 PR（`major-update` ラベル）で手動レビュー
 - **Dependency Dashboard** — 保留中の更新はリポジトリの Issue で一覧確認
 
